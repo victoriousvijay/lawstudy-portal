@@ -26,7 +26,7 @@ export function UnitAccordion({ unit, defaultOpen = false }: UnitAccordionProps)
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((prev) => !prev)}
-          className="flex min-h-11 w-full items-center justify-between gap-3 bg-white px-4 py-3 text-left"
+          className="flex min-h-11 w-full items-center justify-between gap-3 bg-[var(--color-surface)] px-4 py-3 text-left"
         >
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <span className="shrink-0 rounded-full bg-[var(--color-blush)] px-2 py-0.5 text-xs font-semibold text-[var(--color-maroon)]">
@@ -46,7 +46,7 @@ export function UnitAccordion({ unit, defaultOpen = false }: UnitAccordionProps)
         </button>
       </h3>
       {open && (
-        <div id={panelId} className="border-t border-[var(--color-border)] bg-white px-4 py-3">
+        <div id={panelId} className="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <MaterialAvailabilityBadge status={unit.materialStatus} />
             <div className="flex items-center gap-1">

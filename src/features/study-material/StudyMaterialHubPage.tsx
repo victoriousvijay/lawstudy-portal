@@ -24,7 +24,7 @@ export function StudyMaterialHubPage() {
             <li key={semester.id}>
               <Link
                 to={`/study-material/semester/${semester.number}`}
-                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-maroon)]"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 hover:border-[var(--color-maroon)]"
               >
                 <div>
                   <p className="text-sm font-semibold text-[var(--color-ink)]">

@@ -42,7 +42,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         tabIndex={-1}
-        className="w-full max-w-sm rounded-t-2xl bg-white p-5 shadow-lg md:rounded-2xl"
+        className="w-full max-w-sm rounded-t-2xl bg-[var(--color-surface)] p-5 shadow-lg md:rounded-2xl"
       >
         <h2 id="confirm-dialog-title" className="text-base font-semibold text-[var(--color-ink)]">
           {title}

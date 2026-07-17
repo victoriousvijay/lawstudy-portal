@@ -10,7 +10,7 @@ export function MobileHeader({ title = 'Vrinda LLB Study Portal', showBack = fal
   const navigate = useNavigate()
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[var(--color-border)] bg-white/95 px-4 backdrop-blur md:hidden">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 px-4 backdrop-blur md:hidden">
       {showBack ? (
         <button
           type="button"

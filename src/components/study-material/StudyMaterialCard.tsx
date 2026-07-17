@@ -12,7 +12,7 @@ interface StudyMaterialCardProps {
 
 export function StudyMaterialCard({ material, to }: StudyMaterialCardProps) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-white p-4">
+    <div className="flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-blush)] text-[var(--color-maroon)]">
         <FileText className="h-5 w-5" aria-hidden="true" />
       </span>

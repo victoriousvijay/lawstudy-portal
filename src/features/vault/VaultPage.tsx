@@ -88,7 +88,7 @@ export function VaultPage() {
         }
       />
 
-      <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+      <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <p>
           This vault is not locked or encrypted — anyone with access to this browser/device can
@@ -185,7 +185,7 @@ export function VaultPage() {
       ) : (
         <ul className="space-y-3">
           {visibleItems.map((item) => (
-            <li key={item.id} className="rounded-xl border border-[var(--color-border)] bg-white p-4">
+            <li key={item.id} className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[var(--color-ink)]">{item.title}</p>

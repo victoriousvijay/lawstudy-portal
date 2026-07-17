@@ -33,7 +33,7 @@ export function SemesterMaterialPage() {
             <li key={subject.id}>
               <Link
                 to={`/study-material/semester/${semester.number}/${subject.slug}`}
-                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-maroon)]"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 hover:border-[var(--color-maroon)]"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-blush)] text-[var(--color-maroon)]">

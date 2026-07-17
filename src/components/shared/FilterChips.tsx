@@ -31,7 +31,7 @@ export function FilterChips({ label, options, value, onChange }: FilterChipsProp
               'min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors',
               isActive
                 ? 'border-[var(--color-maroon)] bg-[var(--color-maroon)] text-white'
-                : 'border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[var(--color-maroon)]',
+                : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-maroon)]',
             )}
           >
             {option.label}

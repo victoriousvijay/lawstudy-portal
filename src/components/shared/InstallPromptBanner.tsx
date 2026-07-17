@@ -37,7 +37,7 @@ export function InstallPromptBanner() {
     <div
       role="dialog"
       aria-label="Install app"
-      className="fixed inset-x-3 bottom-20 z-40 rounded-2xl border border-[var(--color-border)] bg-white p-4 shadow-lg md:inset-x-auto md:bottom-6 md:right-6 md:w-80"
+      className="fixed inset-x-3 bottom-20 z-40 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-lg md:inset-x-auto md:bottom-6 md:right-6 md:w-80"
     >
       <button
         type="button"

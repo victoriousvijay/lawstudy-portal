@@ -26,7 +26,7 @@ function CaseCard({ leadingCase, subject }: { leadingCase: LeadingCase; subject:
   const searchUrl = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(leadingCase.title)}`
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
+    <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
       <button
         type="button"
         aria-expanded={open}

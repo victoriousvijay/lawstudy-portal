@@ -15,7 +15,7 @@ export function MaterialAvailabilityBadge({
         'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium',
         isAvailable
           ? 'bg-[var(--color-available)]/10 text-[var(--color-available)]'
-          : 'bg-[var(--color-coming-soon)] text-[#8a6d1a]',
+          : 'bg-[var(--color-coming-soon)] text-[var(--color-coming-soon-text)]',
       )}
     >
       {isAvailable ? (

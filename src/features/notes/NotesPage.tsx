@@ -109,7 +109,7 @@ export function NotesPage() {
             <select
               value={draftCategory}
               onChange={(e) => setDraftCategory(e.target.value)}
-              className="min-h-9 rounded-lg border border-[var(--color-border)] bg-white px-2 text-sm text-[var(--color-ink)]"
+              className="min-h-9 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 text-sm text-[var(--color-ink)]"
             >
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
@@ -220,7 +220,7 @@ export function NotesPage() {
       ) : (
         <ul className="space-y-3">
           {visibleNotes.map((note) => (
-            <li key={note.id} className="rounded-xl border border-[var(--color-border)] bg-white p-4">
+            <li key={note.id} className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
               <div className="flex items-start justify-between gap-2">
                 <button
                   type="button"

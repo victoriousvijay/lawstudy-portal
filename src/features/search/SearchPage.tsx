@@ -53,7 +53,7 @@ export function SearchPage() {
             <li key={result.id}>
               <Link
                 to={result.route}
-                className="block rounded-xl border border-[var(--color-border)] bg-white p-4 hover:border-[var(--color-maroon)]"
+                className="block rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 hover:border-[var(--color-maroon)]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-[var(--color-blush)] px-2 py-0.5 text-xs font-medium text-[var(--color-maroon-dark)]">

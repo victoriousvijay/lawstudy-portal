@@ -71,7 +71,7 @@ export function FileAttachments({
           return (
             <div
               key={id}
-              className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-white px-2.5 py-1.5 text-xs"
+              className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs"
             >
               <button
                 type="button"
@@ -111,7 +111,7 @@ export function FileAttachments({
 
       {preview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-auto rounded-xl bg-white p-3">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-auto rounded-xl bg-[var(--color-surface)] p-3">
             <div className="mb-2 flex items-center justify-between">
               <p className="truncate text-sm font-medium text-[var(--color-ink)]">
                 {preview.meta?.name}

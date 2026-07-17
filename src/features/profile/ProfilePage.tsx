@@ -1,7 +1,17 @@
 import { Link } from 'react-router-dom'
-import { Bookmark, Moon, Sun, TrendingUp } from 'lucide-react'
+import {
+  Bookmark,
+  CheckCircle2,
+  Download,
+  Monitor,
+  Moon,
+  Share,
+  Sun,
+  TrendingUp,
+} from 'lucide-react'
 import { PageHeader } from '../../components/shared/PageHeader'
 import { useTheme } from '../../hooks/useTheme'
+import { useInstallPrompt } from '../../hooks/useInstallPrompt'
 import { getAllSubjects } from '../../data/course'
 import { useProgress } from '../../hooks/useProgress'
 import { ProgressRing } from '../../components/progress/ProgressRing'
@@ -10,8 +20,51 @@ import { cn } from '../../utils/cn'
 const THEME_OPTIONS = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'system', label: 'System', icon: Sun },
+  { value: 'system', label: 'System', icon: Monitor },
 ] as const
+
+function InstallAppSection() {
+  const { installed, canPromptNatively, isIos, promptInstall } = useInstallPrompt()
+
+  return (
+    <section className="rounded-xl border border-[var(--color-border)] p-4">
+      <h2 className="mb-2 text-sm font-semibold text-[var(--color-ink)]">Install app</h2>
+
+      {installed ? (
+        <p className="flex items-center gap-2 text-sm text-[var(--color-available)]">
+          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          Already installed — you can use it offline from your home screen.
+        </p>
+      ) : (
+        <>
+          <p className="text-sm text-[var(--color-muted)]">
+            Install Vrinda LLB Study Portal on this device for one-tap access and offline use.
+          </p>
+          {canPromptNatively ? (
+            <button
+              type="button"
+              onClick={() => void promptInstall()}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--color-maroon)] px-4 text-sm font-medium text-white"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Install app
+            </button>
+          ) : isIos ? (
+            <p className="mt-3 flex items-center gap-1.5 text-sm text-[var(--color-ink)]">
+              Tap <Share className="h-4 w-4" aria-hidden="true" /> Share, then "Add to Home
+              Screen".
+            </p>
+          ) : (
+            <p className="mt-3 text-xs text-[var(--color-muted)]">
+              Your browser hasn't offered an install prompt yet — try reloading, or look for
+              "Install app" in the browser menu.
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
 
 export function ProfilePage() {
   const { theme, setTheme } = useTheme()
@@ -52,6 +105,8 @@ export function ProfilePage() {
           <span className="text-sm font-medium text-[var(--color-ink)]">Study progress</span>
         </Link>
       </section>
+
+      <InstallAppSection />
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-[var(--color-ink)]">Theme</h2>

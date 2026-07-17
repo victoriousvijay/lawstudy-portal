@@ -13,7 +13,7 @@ interface SubjectCardProps {
 
 export function SubjectCard({ subject, to, completedUnits = 0 }: SubjectCardProps) {
   return (
-    <div className="group rounded-xl border border-[var(--color-border)] bg-white p-4 transition-shadow hover:shadow-sm">
+    <div className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 transition-shadow hover:shadow-sm">
       <Link to={to} className="flex min-w-0 items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-blush)] text-[var(--color-maroon)]">
           <LawSubjectIcon subjectName={subject.name} />

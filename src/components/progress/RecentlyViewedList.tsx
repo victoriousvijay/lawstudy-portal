@@ -16,7 +16,7 @@ export function RecentlyViewedList({ items }: { items: RecentItem[] }) {
   }
 
   return (
-    <ul className="divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-white">
+    <ul className="divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
       {items.map((item) => (
         <li key={item.id}>
           <Link

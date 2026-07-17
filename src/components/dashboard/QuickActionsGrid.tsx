@@ -30,7 +30,7 @@ export function QuickActionsGrid() {
           <Link
             key={action.to}
             to={action.to}
-            className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-white px-2 py-3 text-center transition-colors hover:border-[var(--color-maroon)] hover:bg-[var(--color-blush)]"
+            className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-3 text-center transition-colors hover:border-[var(--color-maroon)] hover:bg-[var(--color-blush)]"
           >
             <action.icon className="h-5 w-5 text-[var(--color-maroon)]" aria-hidden="true" />
             <span className="text-xs font-medium leading-tight text-[var(--color-ink)]">

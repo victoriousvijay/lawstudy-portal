@@ -104,7 +104,7 @@ export function TasksPage() {
             <select
               value={type}
               onChange={(e) => setType(e.target.value as TaskType)}
-              className="min-h-11 rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm"
+              className="min-h-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm"
             >
               {(Object.keys(TYPE_META) as TaskType[]).map((key) => (
                 <option key={key} value={key}>
@@ -116,13 +116,13 @@ export function TasksPage() {
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="min-h-11 rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm"
+              className="min-h-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm"
             />
           </div>
           <select
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
-            className="w-full min-h-11 rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm"
+            className="w-full min-h-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm"
           >
             <option value="">No subject linked</option>
             {subjects.map((subject) => (
@@ -171,7 +171,9 @@ export function TasksPage() {
               <h2
                 className={cn(
                   'mb-2 text-xs font-semibold uppercase tracking-wide',
-                  bucket === 'overdue' ? 'text-red-600' : 'text-[var(--color-muted)]',
+                  bucket === 'overdue'
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-[var(--color-muted)]',
                 )}
               >
                 {BUCKET_LABELS[bucket]} ({grouped[bucket].length})
@@ -182,7 +184,7 @@ export function TasksPage() {
                   return (
                     <li
                       key={task.id}
-                      className="flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-white p-3"
+                      className="flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3"
                     >
                       <button
                         type="button"

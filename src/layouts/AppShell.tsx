@@ -8,7 +8,7 @@ export function AppShell() {
   const isHome = location.pathname === '/'
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-[var(--color-surface)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-maroon)] focus:px-4 focus:py-2 focus:text-white"

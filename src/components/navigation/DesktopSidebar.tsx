@@ -84,7 +84,7 @@ function SidebarGroup({ links }: { links: SidebarLink[] }) {
 
 export function DesktopSidebar() {
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-[var(--color-border)] bg-white md:block">
+    <aside className="hidden w-64 shrink-0 border-r border-[var(--color-border)] bg-[var(--color-surface)] md:block">
       <div className="sticky top-0 flex h-screen flex-col overflow-y-auto p-4">
         <div className="mb-6 flex items-center gap-2 px-2">
           <Scale className="h-6 w-6 text-[var(--color-maroon)]" aria-hidden="true" />

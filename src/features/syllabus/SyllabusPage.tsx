@@ -69,7 +69,7 @@ export function SyllabusPage() {
               else next.set('semester', event.target.value)
               setSearchParams(next)
             }}
-            className="min-h-11 rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-maroon)]"
+            className="min-h-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-maroon)]"
           >
             <option value="all">All semesters</option>
             {semestersForYear(Number(yearFilter)).map((semester) => (
