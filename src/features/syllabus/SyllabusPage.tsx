@@ -12,11 +12,16 @@ const YEAR_OPTIONS = [
   ...[1, 2, 3, 4, 5].map((year) => ({ value: String(year), label: `Year ${year}` })),
 ]
 
+function semestersForYear(year: number): number[] {
+  return [year * 2 - 1, year * 2]
+}
+
 export function SyllabusPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { progress } = useProgress()
 
   const yearFilter = searchParams.get('year') ?? 'all'
+  const semesterFilter = searchParams.get('semester') ?? 'all'
   const practicalOnly = searchParams.get('practical') === 'true'
 
   const subjects = useMemo(() => {
@@ -24,11 +29,14 @@ export function SyllabusPage() {
     if (yearFilter !== 'all') {
       list = list.filter((subject) => String(subject.year) === yearFilter)
     }
+    if (yearFilter !== 'all' && semesterFilter !== 'all') {
+      list = list.filter((subject) => String(subject.semester) === semesterFilter)
+    }
     if (practicalOnly) {
       list = list.filter((subject) => subject.practicalOrClinical)
     }
     return list.sort((a, b) => a.semester - b.semester || (a.paperCode ?? '').localeCompare(b.paperCode ?? ''))
-  }, [yearFilter, practicalOnly])
+  }, [yearFilter, semesterFilter, practicalOnly])
 
   return (
     <div className="space-y-5">
@@ -45,9 +53,33 @@ export function SyllabusPage() {
           const next = new URLSearchParams(searchParams)
           if (value === 'all') next.delete('year')
           else next.set('year', value)
+          next.delete('semester')
           setSearchParams(next)
         }}
       />
+
+      {yearFilter !== 'all' && (
+        <label className="flex items-center gap-2 text-sm">
+          <span className="font-medium text-[var(--color-ink)]">Semester</span>
+          <select
+            value={semesterFilter}
+            onChange={(event) => {
+              const next = new URLSearchParams(searchParams)
+              if (event.target.value === 'all') next.delete('semester')
+              else next.set('semester', event.target.value)
+              setSearchParams(next)
+            }}
+            className="min-h-11 rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-maroon)]"
+          >
+            <option value="all">All semesters</option>
+            {semestersForYear(Number(yearFilter)).map((semester) => (
+              <option key={semester} value={semester}>
+                Semester {semester}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       {subjects.length === 0 ? (
         <EmptyState title="No subjects match these filters" />
