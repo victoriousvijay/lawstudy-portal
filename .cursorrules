@@ -1,0 +1,5 @@
+Build the LawStudy Portal according to CLAUDE.md and PRD.md.
+Use strict TypeScript.
+Do not invent legal syllabus content or study files.
+Use structured data, reusable components, accessible UI, and mobile-first layouts.
+Run lint, typecheck, tests, and build before completion.
