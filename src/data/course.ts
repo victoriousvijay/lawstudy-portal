@@ -1,4 +1,4 @@
-import type { AcademicYear, LawCourse, LawSubject, LawUnit, Semester } from '../types'
+import type { AcademicYear, LawCourse, LawSubject, LawUnit, LeadingCase, Semester } from '../types'
 import { semester1Subjects } from './years/semester-1'
 import { semester2Subjects } from './years/semester-2'
 import { semester3Subjects } from './years/semester-3'
@@ -112,4 +112,15 @@ export function getSubjectRoute(subject: LawSubject): string {
 
 export function countTotalUnits(subjects: LawSubject[]): number {
   return subjects.reduce((total, subject) => total + subject.units.length, 0)
+}
+
+export interface CaseWithContext {
+  case: LeadingCase
+  subject: LawSubject
+}
+
+export function getAllLeadingCases(): CaseWithContext[] {
+  return getAllSubjects().flatMap((subject) =>
+    (subject.leadingCases ?? []).map((leadingCase) => ({ case: leadingCase, subject })),
+  )
 }

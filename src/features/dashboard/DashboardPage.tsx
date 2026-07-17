@@ -7,6 +7,7 @@ import { ProgressRing } from '../../components/progress/ProgressRing'
 import { ContinueStudyingCard } from '../../components/progress/ContinueStudyingCard'
 import { RecentlyViewedList } from '../../components/progress/RecentlyViewedList'
 import { SourceNotice } from '../../components/shared/SourceNotice'
+import { QuickActionsGrid } from '../../components/dashboard/QuickActionsGrid'
 import { useProgress } from '../../hooks/useProgress'
 import { useRecentlyViewed } from '../../hooks/useRecentlyViewed'
 import { useBookmarks } from '../../hooks/useBookmarks'
@@ -58,6 +59,8 @@ export function DashboardPage() {
       </section>
 
       {recentItems[0] && <ContinueStudyingCard item={recentItems[0]} />}
+
+      <QuickActionsGrid />
 
       <section>
         <div className="mb-3 flex items-center justify-between">

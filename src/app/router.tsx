@@ -44,6 +44,21 @@ const BookmarksPage = lazy(() =>
 const ProgressPage = lazy(() =>
   import('../features/profile/ProgressPage').then((m) => ({ default: m.ProgressPage })),
 )
+const NotesPage = lazy(() =>
+  import('../features/notes/NotesPage').then((m) => ({ default: m.NotesPage })),
+)
+const VaultPage = lazy(() =>
+  import('../features/vault/VaultPage').then((m) => ({ default: m.VaultPage })),
+)
+const TasksPage = lazy(() =>
+  import('../features/tasks/TasksPage').then((m) => ({ default: m.TasksPage })),
+)
+const CasesPage = lazy(() =>
+  import('../features/cases/CasesPage').then((m) => ({ default: m.CasesPage })),
+)
+const HandbookPage = lazy(() =>
+  import('../features/handbook/HandbookPage').then((m) => ({ default: m.HandbookPage })),
+)
 
 function RouteFallback() {
   return (
@@ -146,6 +161,46 @@ export function AppRouter() {
           element={
             <Suspense fallback={<RouteFallback />}>
               <ProgressPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="notes"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <NotesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="vault"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <VaultPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="tasks"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <TasksPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="cases"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <CasesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="handbook"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <HandbookPage />
             </Suspense>
           }
         />

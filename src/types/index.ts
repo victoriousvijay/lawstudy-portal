@@ -167,3 +167,71 @@ export interface SearchRecord {
   route: string
   availability: MaterialAvailability
 }
+
+// --- File storage (IndexedDB-backed blobs for note/vault attachments) ---
+
+export interface StoredFileMeta {
+  id: string
+  name: string
+  mimeType: string
+  sizeBytes: number
+  kind: 'pdf' | 'image' | 'other'
+  createdAt: string
+}
+
+// --- My Notes ---
+
+export interface NoteCategory {
+  id: string
+  label: string
+}
+
+export interface Note {
+  id: string
+  title: string
+  categoryId: string
+  content: string
+  attachmentIds: string[]
+  createdAt: string
+  updatedAt: string
+}
+
+// --- Vault ---
+
+export type VaultItemType = 'credential' | 'document'
+
+export interface VaultItem {
+  id: string
+  type: VaultItemType
+  title: string
+  username?: string
+  password?: string
+  url?: string
+  notes?: string
+  attachmentIds: string[]
+  createdAt: string
+  updatedAt: string
+}
+
+// --- Tasks ---
+
+export type TaskType = 'exam' | 'assignment' | 'submission' | 'other'
+
+export interface CollegeTask {
+  id: string
+  title: string
+  type: TaskType
+  dueDate: string
+  subjectId?: string
+  notes?: string
+  completed: boolean
+  createdAt: string
+}
+
+// --- Case briefs (personal, per leading case) ---
+
+export interface CaseBrief {
+  caseId: string
+  content: string
+  updatedAt: string
+}

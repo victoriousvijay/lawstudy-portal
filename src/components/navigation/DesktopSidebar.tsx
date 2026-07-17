@@ -1,13 +1,17 @@
 import { NavLink } from 'react-router-dom'
 import {
+  BookMarked,
   Bookmark,
+  CalendarClock,
   FolderOpen,
   Gavel,
+  KeyRound,
   LayoutDashboard,
   LibraryBig,
   Scale,
   Search,
   Settings,
+  StickyNote,
   TrendingUp,
 } from 'lucide-react'
 import { cn } from '../../utils/cn'
@@ -34,7 +38,15 @@ const BROWSE_LINKS: SidebarLink[] = [
   { to: '/syllabus', label: 'All Semesters', icon: LibraryBig },
   { to: '/syllabus', label: 'All Subjects', icon: LibraryBig },
   { to: '/study-material', label: 'Study Material', icon: FolderOpen },
+  { to: '/cases', label: 'Cases', icon: Gavel },
   { to: '/syllabus?practical=true', label: 'Practical & Clinical Papers', icon: Gavel },
+]
+
+const TOOLS_LINKS: SidebarLink[] = [
+  { to: '/tasks', label: 'Tasks', icon: CalendarClock },
+  { to: '/notes', label: 'My Notes', icon: StickyNote },
+  { to: '/vault', label: 'Vault', icon: KeyRound },
+  { to: '/handbook', label: 'Handbook', icon: BookMarked },
 ]
 
 const PERSONAL_LINKS: SidebarLink[] = [
@@ -101,6 +113,13 @@ export function DesktopSidebar() {
               Browse
             </p>
             <SidebarGroup links={BROWSE_LINKS} />
+          </div>
+
+          <div>
+            <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+              Tools
+            </p>
+            <SidebarGroup links={TOOLS_LINKS} />
           </div>
 
           <div>

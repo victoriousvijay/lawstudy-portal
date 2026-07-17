@@ -35,6 +35,36 @@ Complete — all 10 implementation phases delivered and verified.
   all pass clean. Verified in-browser at 360px mobile and desktop widths — no console errors,
   no horizontal overflow, real PDF served with 200 OK.
 
+## Phase 11 — Offline app + Notes/Vault/Tasks/Cases (added post-launch)
+- **PWA / offline**: `vite-plugin-pwa` configured with a generated manifest (name "Vrinda LLB
+  Study Portal") and service worker. App shell is precached; Semester 6 PDFs use a runtime
+  CacheFirst strategy so anything she's opened once stays available offline (not precached —
+  that would force a huge first-install download). App icons generated locally (no external
+  image tooling available) at `public/pwa-*.png` and `apple-touch-icon.png`.
+- **My Notes** (`/notes`): categorized notes (default + custom categories) with PDF/image
+  attachments stored in IndexedDB (`src/services/fileStorage.ts` — localStorage can't hold
+  binary blobs at any real size). Search + category filter.
+- **Vault** (`/vault`): credentials and documents, deliberately **not** locked/encrypted per
+  explicit request — the page carries a visible disclaimer that storage is local and
+  unencrypted. Password show/hide + copy-to-clipboard.
+- **Tasks** (`/tasks`): exams/assignments/submissions with due dates, optional subject link,
+  overdue/today/upcoming/done grouping.
+- **Cases** (`/cases`): all 248 leading cases aggregated from the real syllabus data (never
+  fabricated) with subject/semester context, an external Indian Kanoon search link, and an
+  editable personal case-brief field. A curated set of ~30 well-known landmark cases (Salomon
+  v Salomon, Kesavananda Bharati, Maneka Gandhi, Donoghue v Stevenson, etc.) also show a brief
+  AI-generated summary — clearly labeled "AI-generated — verify before exams" — written from
+  general legal knowledge, not the syllabus PDF. No summary is shown for the ~220 less-famous
+  cases rather than risk a fabricated one.
+- **Quick actions grid** added to the Dashboard (Complete syllabus / Tasks / My notes / Vault
+  / Handbook / Cases / Search a topic / Bookmarks), matching the requested layout with Cases
+  replacing Practicals. Handbook page is a Coming-Soon placeholder until a file is supplied.
+- All new storage uses versioned keys (`lawstudy:v1:my-notes`, `lawstudy:v1:vault`,
+  `lawstudy:v1:tasks`, `lawstudy:v1:case-briefs`, `lawstudy:v1:note-categories`).
+- Verified in-browser: note creation + IndexedDB attachment round-trip, task creation with
+  overdue bucketing, vault unlocked-by-design, case AI summary rendering — all working, no
+  console errors, no horizontal overflow at 360px. Lint/typecheck/test(16)/build all clean.
+
 ## Known follow-ups (not blockers)
 - Search result ranking is intentionally simple normalized text matching per
   `ARCHITECTURE.md` ("Fuse.js only if needed") — ties are broken by index order rather than

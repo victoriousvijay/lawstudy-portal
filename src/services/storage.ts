@@ -45,4 +45,9 @@ export const STORAGE_KEYS = {
   lastOpened: 'lawstudy:v1:last-opened',
   filters: 'lawstudy:v1:filters',
   theme: 'lawstudy:v1:theme',
+  myNotes: 'lawstudy:v1:my-notes',
+  noteCategories: 'lawstudy:v1:note-categories',
+  vault: 'lawstudy:v1:vault',
+  tasks: 'lawstudy:v1:tasks',
+  caseBriefs: 'lawstudy:v1:case-briefs',
 } as const
