@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { AppShell } from '../layouts/AppShell'
 import { CardSkeleton } from '../components/shared/LoadingSkeleton'
 import { BackToTopButton } from '../components/shared/BackToTopButton'
+import { InstallPromptBanner } from '../components/shared/InstallPromptBanner'
 import { NotFoundPage } from '../components/shared/NotFoundPage'
 
 const DashboardPage = lazy(() =>
@@ -211,5 +212,10 @@ export function AppRouter() {
 }
 
 export function GlobalOverlays() {
-  return <BackToTopButton />
+  return (
+    <>
+      <BackToTopButton />
+      <InstallPromptBanner />
+    </>
+  )
 }
