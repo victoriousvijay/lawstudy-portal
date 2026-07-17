@@ -13,14 +13,14 @@ interface SubjectCardProps {
 
 export function SubjectCard({ subject, to, completedUnits = 0 }: SubjectCardProps) {
   return (
-    <div className="group relative rounded-xl border border-[var(--color-border)] bg-white p-4 transition-shadow hover:shadow-sm">
-      <Link to={to} className="flex items-start gap-3">
+    <div className="group rounded-xl border border-[var(--color-border)] bg-white p-4 transition-shadow hover:shadow-sm">
+      <Link to={to} className="flex min-w-0 items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-blush)] text-[var(--color-maroon)]">
           <LawSubjectIcon subjectName={subject.name} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm font-semibold text-[var(--color-ink)]">
+          <span className="flex items-center gap-2">
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--color-ink)]">
               {subject.name}
             </span>
             <ChevronRight
@@ -28,17 +28,15 @@ export function SubjectCard({ subject, to, completedUnits = 0 }: SubjectCardProp
               aria-hidden="true"
             />
           </span>
-          <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
+          <span className="mt-0.5 block truncate text-xs text-[var(--color-muted)]">
             {subject.paperCode && `Paper ${subject.paperCode} · `}
             Semester {subject.semester} · {subject.units.length} units
             {completedUnits > 0 && ` · ${completedUnits}/${subject.units.length} complete`}
           </span>
-          <span className="mt-2 inline-block">
-            <MaterialAvailabilityBadge status={subject.materialStatus} />
-          </span>
         </span>
       </Link>
-      <div className="absolute right-2 top-2">
+      <div className="mt-3 flex items-center justify-between gap-2 pl-[52px]">
+        <MaterialAvailabilityBadge status={subject.materialStatus} />
         <BookmarkButton kind="subject" id={subject.id} label={subject.name} size="sm" />
       </div>
     </div>

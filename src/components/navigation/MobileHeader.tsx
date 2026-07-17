@@ -26,7 +26,7 @@ export function MobileHeader({ title = 'Vrinda LLB Study Portal', showBack = fal
           aria-hidden="true"
         />
       )}
-      <h1 className="flex-1 truncate text-base font-semibold text-[var(--color-ink)]">
+      <h1 className="min-w-0 flex-1 truncate text-base font-semibold text-[var(--color-ink)]">
         {title}
       </h1>
       <button

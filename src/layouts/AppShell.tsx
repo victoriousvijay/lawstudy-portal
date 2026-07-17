@@ -18,7 +18,7 @@ export function AppShell() {
 
       <DesktopSidebar />
 
-      <div className="flex min-h-screen flex-1 flex-col">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <MobileHeader showBack={!isHome} />
         <main
           id="main-content"

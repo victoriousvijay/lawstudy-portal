@@ -20,11 +20,20 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-white text-[var(--color-ink)] antialiased;
     font-family: var(--font-sans);
+    overflow-x: hidden;
+    max-width: 100vw;
+    overflow-wrap: break-word;
+  }
+
+  #root {
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   :focus-visible {
