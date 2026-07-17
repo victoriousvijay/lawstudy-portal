@@ -39,6 +39,14 @@ export default defineConfig({
         // first time each one is opened, via the runtime rule below, so anything
         // she's already viewed stays available offline afterwards.
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        // Loading a file in an <iframe> (e.g. the PDF preview) is a browser
+        // "navigation" request, same as loading a page. Without this, the SPA
+        // fallback below (needed so client-side routes like /syllabus work
+        // offline) would intercept those iframe requests too and serve
+        // index.html instead of the actual file — the file's own extension in
+        // the last path segment is what distinguishes a real asset from an
+        // app route.
+        navigateFallbackDenylist: [/\/[^/?]+\.[^/?]+$/],
         runtimeCaching: [
           {
             urlPattern: /\/study-material\/.*\.pdf$/,
